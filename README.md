@@ -1,84 +1,48 @@
-# zapo-md-pro
+# 💫 zapo-md-pro
 
-**WhatsApp multi-device library for Node.js — zapo-js fork with native buttons, AI icon, custom pairing codes, and more.**
+*A custom WhatsApp multi-device library for Node.js built on top of zapo-js — enhanced with native buttons, AI icon, custom pairing codes, and more.*
 
-Fork of [zapo-js](https://github.com/vinikjkkj/zapo) (base 1.14.0) with extra features not in upstream:
+![version](https://img.shields.io/badge/version-1.14.0--pro.1-blueviolet)
+![license](https://img.shields.io/badge/license-MIT-success)
+![Node.js](https://img.shields.io/badge/Node.js-%3E%3D20-339933?logo=node.js&logoColor=white)
+![TypeScript](https://img.shields.io/badge/language-TypeScript-3178C6?logo=typescript&logoColor=white)
+![Base](https://img.shields.io/badge/base-zapo--js%201.14.0-0A7EA4)
 
-- Native interactive buttons (quick reply, CTA URL/call/copy, list, carousel)
-- AI message icon
-- Custom pairing codes
-- Channel & album helpers
-- LID helpers
-- Full-size profile pictures
+---
 
-## Install
+> [!IMPORTANT]
+> **`zapo-md-pro`** is an unofficial WhatsApp Web API library. It is not affiliated with, authorized, maintained, sponsored, or endorsed by WhatsApp or Meta.
+>
+> Please use this project responsibly and ensure compliance with WhatsApp's Terms of Service and all applicable laws.
+
+> [!NOTE]
+> - **Ecosystem & Enhancements:** This project is a fork of [zapo-js](https://github.com/vinikjkkj/zapo) (base **1.14.0**), featuring extra capabilities that are not available in upstream.
+> - **Upstream Documentation:** The full core API is documented at [zapo.to](https://zapo.to/). Everything from upstream works the same here — the mod features below are additions on top.
+
+---
+
+## ✨ Mod Features
+
+Features in this fork that are **not in upstream zapo-js**:
+
+- 🔘 **Native interactive buttons** — quick reply, CTA URL / call / copy, list messages, and carousel cards
+- 🤖 **AI message icon** — mark bot replies with the AI badge
+- 🔑 **Custom pairing codes** — pair with your own code instead of a random one
+- 📢 **Channel & album helpers** — easier newsletter/channel posting and media albums
+- 🆔 **LID helpers** — utilities for working with WhatsApp LID identifiers
+- 🖼️ **Full-size profile pictures** — fetch profile photos at original resolution
+
+Plus everything from upstream zapo-js: high-performance TypeScript implementation of the WhatsApp Web protocol, multi-session operation, full control over auth, transport, Signal, app state, and media.
+
+---
+
+## 📦 Install
 
 ```bash
 npm install github:XLawXD0/zapo-md-pro
 ```
 
-## Usage
-
-```js
-const { WaClient } = require('zapo-md-pro');
-// See upstream docs at https://zapo.to for the full API.
-```
-
-## Credits
-
-Built on [zapo-js](https://github.com/vinikjkkj/zapo) by vinikjkkj. Upstream documentation: https://zapo.to
-
-## License
-
-MIT — see [LICENSE](LICENSE).
-
----
-
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/vinikjkkj/zapo/master/.github/assets/logo.png" />
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/vinikjkkj/zapo/master/.github/assets/logo-light.png" />
-    <img src="https://raw.githubusercontent.com/vinikjkkj/zapo/master/.github/assets/logo-light.png" alt="zapo" width="400" />
-  </picture>
-</p>
-
-<p align="center">
-  <strong>High-performance TypeScript implementation of the WhatsApp Web protocol.</strong><br />
-  Built for high-scalability workloads, multi-session operation, and full user configurability.
-</p>
-
-<p align="center">
-  <a href="https://www.npmjs.com/package/zapo-js"><img alt="npm version" src="https://img.shields.io/npm/v/zapo-js?color=CB3837" /></a>
-  <a href="https://www.npmjs.com/package/zapo-js"><img alt="npm package size" src="https://img.shields.io/npm/unpacked-size/zapo-js?label=package%20size&color=2F855A" /></a>
-  <a href="https://github.com/sponsors/vinikjkkj"><img alt="sponsor" src="https://img.shields.io/badge/sponsor-vinikjkkj-EA4AAA?logo=githubsponsors&logoColor=white" /></a>
-  <img alt="node version" src="https://img.shields.io/badge/node-%3E%3D20.9.0-339933" />
-  <img alt="language" src="https://img.shields.io/badge/language-TypeScript-3178C6" />
-  <img alt="focus" src="https://img.shields.io/badge/focus-high--scale%20%2B%20multi--session-0A7EA4" />
-</p>
-
-<p align="center">
-  📚 <strong>Documentation:</strong> <a href="https://zapo.to/">zapo.to</a> ·
-  🛠 <strong>Contributing:</strong> <a href="CONTRIBUTING.md">CONTRIBUTING.md</a> ·
-  💛 <strong>Sponsor:</strong> <a href="https://github.com/sponsors/vinikjkkj">GitHub Sponsors</a>
-</p>
-
----
-
-## Stability Notice
-
-> `zapo-js` is stable as of `1.0.0`. The public API follows SemVer:
-> breaking changes ship only in a major release; minors add features,
-> patches fix bugs.
-
-## Install
-
-```bash
-npm install zapo-js
-```
-
-Zero mandatory runtime dependencies. Pick the optional packages you need
-on top: a persistent store, the media processor for thumbnails /
-voice-note metadata, and the native crypto accelerator.
+Requires **Node.js >= 20**. Zero mandatory runtime dependencies — pick the optional packages you need on top, such as a persistent store:
 
 ```bash
 # Persistent store - choose one
@@ -87,30 +51,16 @@ npm install @zapo-js/store-sqlite better-sqlite3
 # or @zapo-js/store-postgres pg
 # or @zapo-js/store-mysql mysql2
 # or @zapo-js/store-mongo mongodb
-
-# Optional - thumbnails + waveforms + voice-note normalization
-npm install @zapo-js/media-utils sharp
-# plus a system `ffmpeg` + `ffprobe` on PATH (see media-utils README)
-
-# Optional - Rust crypto accelerator, no code change required
-npm install @zapo-js/native
-
-# Optional - structured logging
-npm install pino pino-pretty
 ```
 
-`@zapo-js/native` is picked up automatically once installed: the core
-resolves it on first use and falls back to the JS implementation when it is
-absent, so nothing else changes. It accelerates the two primitives that
-dominate the messaging hot path, X25519 ECDH and XEdDSA sign / verify. The
-published build is the WASM one (`ZAPO_NATIVE_BACKEND=auto` tries the NAPI
-addon first, then WASM); the compiled NAPI addon is not on npm yet and has
-to be built from `packages/native`. Set `ZAPO_NATIVE_BACKEND=js` to opt out.
+---
 
-## Quick Start
+## 🚀 Usage
+
+### Quick Start
 
 ```ts
-import { ConsoleLogger, createStore, WaClient } from 'zapo-js'
+import { ConsoleLogger, createStore, WaClient } from 'zapo-md-pro'
 import { createSqliteStore } from '@zapo-js/store-sqlite'
 
 const store = createStore({
@@ -151,77 +101,28 @@ client.on('message', async (event) => {
 await client.connect()
 ```
 
-That's the minimum to pair, listen for messages, and reply. For everything
-else - sending media, reactions, polls, groups, newsletters, app-state
-mutations, business profile, events catalog, store providers, the typed
-event map, and the architectural reasoning - read the guides at
-**[zapo.to](https://zapo.to/)**.
+That's the minimum to pair, listen for messages, and reply. For everything else — sending media, reactions, polls, groups, newsletters, app-state mutations, business profile, events catalog, store providers, and the typed event map — read the guides at **[zapo.to](https://zapo.to/)**.
 
-## Packages
+### Mod Features
 
-The core lives at the repo root (`zapo-js`). Optional packages live in
-[`packages/`](packages/) and ship under the `@zapo-js/*` scope. Install
-only what you need.
+The mod additions (native buttons, AI icon, custom pairing codes, channel/album helpers, LID helpers, full-size profile pictures) are available on top of the standard client API. See the type definitions shipped in `dist/` for the exact signatures.
 
-| Package                                              | Peer dependency                                                                       | Purpose                                                                                                                                          |
-| ---------------------------------------------------- | ------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
-| [`@zapo-js/store-sqlite`](packages/store-sqlite)     | `better-sqlite3`                                                                      | SQLite persistent store (single-process bots, dev sessions, small-to-medium prod).                                                               |
-| [`@zapo-js/store-redis`](packages/store-redis)       | `ioredis`                                                                             | Redis-backed store with native TTL eviction.                                                                                                     |
-| [`@zapo-js/store-mongo`](packages/store-mongo)       | `mongodb`                                                                             | MongoDB-backed store with TTL-index eviction.                                                                                                    |
-| [`@zapo-js/store-mysql`](packages/store-mysql)       | `mysql2`                                                                              | MySQL / MariaDB-backed store with background cleanup poller.                                                                                     |
-| [`@zapo-js/store-postgres`](packages/store-postgres) | `pg`                                                                                  | PostgreSQL-backed store with background cleanup poller.                                                                                          |
-| [`@zapo-js/media-utils`](packages/media-utils)       | `sharp` + `file-type` + `ffmpeg`                                                      | `WaMediaProcessor`: thumbnails, waveforms, voice-note normalization.                                                                             |
-| [`@zapo-js/native`](packages/native)                 | (none)                                                                                | Rust crypto accelerator for the messaging hot path (X25519 ECDH, XEdDSA sign / verify). Auto-detected once installed; ships as a WASM build.     |
-| [`@zapo-js/voip`](packages/voip)                     | `@roamhq/wrtc` + `libmlow-wasm-fork`                                                  | `client.voip` plugin for calls: MLow/WASM codec, SRTP, STUN, WebRTC/SCTP relay transport.                                                        |
-| [`@zapo-js/voip-media`](packages/voip-media)         | `libmlow-wasm-fork` (optional, to carry media) + `@roamhq/wrtc` (optional, Node host) | Call media plane with no Node or `zapo-js` dependency, so it runs in the browser: relay transport, STUN, SRTP, RTP/RTCP, MLow codec.             |
-| [`@zapo-js/wam`](packages/wam)                       | (none)                                                                                | `client.wam` plugin emitting the client-side WAM telemetry batches WA Web sends, for wire parity and anti-fingerprinting.                        |
-| [`@zapo-js/fake-server`](packages/fake-server)       | (none)                                                                                | In-process fake WhatsApp Web server for end-to-end testing.                                                                                      |
-| [`@zapo-js/mcp-server`](packages/mcp-server)         | `@modelcontextprotocol/sdk`                                                           | **Dev-only.** MCP server exposing multi-session `WaClient`s as dynamic tools for an LLM agent (Claude Code / Cursor / etc.). Not for production. |
+---
 
-Each package's README has the install + config + integration notes.
+## 🐞 Found a Bug or Have Questions?
 
-## Documentation
+For bug reports, feature requests, or general support, please open an issue in this repository:
 
-- **[zapo.to](https://zapo.to/)** - guides, full API reference, examples,
-  protocol notes ([llms.txt](https://zapo.to/llms.txt) index or
-  [llms-full.txt](https://zapo.to/llms-full.txt) for LLM context)
-- **[`vinikjkkj/zapo-docs`](https://github.com/vinikjkkj/zapo-docs)** -
-  source of zapo.to (open issues/PRs there for doc fixes)
-- **Per-package READMEs** under [`packages/`](packages/) - one per
-  optional package
-- **[`AGENTS.md`](AGENTS.md)** - architecture spec + coding rules
-  (contributor-facing)
+[![GitHub Issues](https://img.shields.io/badge/GitHub-Issues-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/XLawXD0/zapo-md-pro/issues)
 
-## Contributing
+---
 
-Pull requests are welcome. See [`CONTRIBUTING.md`](CONTRIBUTING.md) for
-setup, repo layout, CI, release flow, and the conventions PRs must follow.
+## Contributors
 
-Contributors also agree to the [Code of Conduct](CODE_OF_CONDUCT.md),
-which includes an **AI-Assisted Contributions** policy covering
-disclosure, human ownership, and the rule against bundle-hallucinated
-protocol claims.
+Maintainer: [XLawXD0](https://github.com/XLawXD0)
 
-## Security
-
-Found a vulnerability in the crypto, auth, or Signal layer? Please
-**do not open a public issue**. Report it privately via
-[GitHub Security Advisories](https://github.com/vinikjkkj/zapo/security/advisories/new)
-or email `contact@vinicius.email`. Scope, response window, and
-disclosure timeline are documented in [`SECURITY.md`](SECURITY.md).
+Built on [zapo-js](https://github.com/vinikjkkj/zapo) by [vinikjkkj](https://github.com/vinikjkkj). Upstream documentation: [zapo.to](https://zapo.to/)
 
 ## License
 
-[MIT](LICENSE) © vinikjkkj
-
-## Support the Project
-
-If `zapo` is useful in your production or study setup, you can support
-ongoing development on GitHub Sponsors:
-[github.com/sponsors/vinikjkkj](https://github.com/sponsors/vinikjkkj).
-
-## Disclaimer
-
-This project is an independent implementation for engineering and
-interoperability research. It is not affiliated with or endorsed by
-WhatsApp.
+[MIT](LICENSE) — see [LICENSE](LICENSE) for details.
