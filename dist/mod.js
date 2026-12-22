@@ -129,3 +129,31 @@ exports.sendAiRichHtml = async (client, jid, html, opts = {}) => {
   if (client?.message?.sendRaw) return client.message.sendRaw(jid, msg);
   throw new Error('sendAiRichHtml: client has no relayMessage/message.relay');
 };
+
+// List message: one button, tap opens many choices (single_select)
+function buildListMessage(text, buttonText, sections = [], footer = '') {
+    return { text, footer, interactiveButtons: [{ name: 'single_select', buttonParamsJson: JSON.stringify({ title: buttonText || 'Pilih', sections }) }] };
+}
+async function sendListMessage(client, jid, text, buttonText, sections, footer, opts) {
+    const msg = buildListMessage(text, buttonText, sections, footer);
+    if (client?.sendMessage) return client.sendMessage(jid, msg, opts);
+    if (client?.message?.send) return client.message.send(jid, msg, opts);
+    throw new Error('sendListMessage: client has no sendMessage/message.send');
+}
+function buildNativeButtons(text, buttons = [], footer = '') {
+    return { text, footer, interactiveButtons: buttons.map(b => b.url
+        ? { name: 'cta_url', buttonParamsJson: JSON.stringify({ display_text: b.text, url: b.url }) }
+        : b.copy
+          ? { name: 'cta_copy', buttonParamsJson: JSON.stringify({ display_text: b.text, copy_code: b.copy }) }
+          : { name: 'quick_reply', buttonParamsJson: JSON.stringify({ display_text: b.text, id: b.id || b.text }) }) };
+}
+async function sendNativeButtons(client, jid, text, buttons, footer, opts) {
+    const msg = buildNativeButtons(text, buttons, footer);
+    if (client?.sendMessage) return client.sendMessage(jid, msg, opts);
+    if (client?.message?.send) return client.message.send(jid, msg, opts);
+    throw new Error('sendNativeButtons: client has no sendMessage/message.send');
+}
+exports.buildListMessage = buildListMessage;
+exports.sendListMessage = sendListMessage;
+exports.buildNativeButtons = buildNativeButtons;
+exports.sendNativeButtons = sendNativeButtons;

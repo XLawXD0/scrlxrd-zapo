@@ -36,3 +36,8 @@ export type { WaModButton };
 
 export declare function buildAiRichHtml(html: string, opts?: Record<string, unknown>): Record<string, unknown>;
 export declare function sendAiRichHtml(client: unknown, jid: string, html: string, opts?: Record<string, unknown>): Promise<unknown>;
+
+export declare function buildListMessage(text: string, buttonText: string, sections?: unknown[], footer?: string): Record<string, unknown>;
+export declare function sendListMessage(client: unknown, jid: string, text: string, buttonText: string, sections: unknown[], footer?: string, opts?: Record<string, unknown>): Promise<unknown>;
+export declare function buildNativeButtons(text: string, buttons?: unknown[], footer?: string): Record<string, unknown>;
+export declare function sendNativeButtons(client: unknown, jid: string, text: string, buttons: unknown[], footer?: string, opts?: Record<string, unknown>): Promise<unknown>;
