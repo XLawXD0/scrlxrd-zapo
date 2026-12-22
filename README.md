@@ -126,3 +126,8 @@ Built on [zapo-js](https://github.com/vinikjkkj/zapo) by [vinikjkkj](https://git
 ## License
 
 [MIT](LICENSE) — see [LICENSE](LICENSE) for details.
+
+
+## AI rich HTML (airich)
+
+`buildAiRichHtml(html, opts)` / `sendAiRichHtml(client, jid, html, opts)` — richResponseMessage dengan unifiedResponse base64 (`GenAIaeacdsnwHtmlPrimitive`) untuk merender HTML interaktif di tampilan respons AI, lengkap dengan botMetadata verifikasi dan forwardedAiBotMessageInfo.
