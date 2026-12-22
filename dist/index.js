@@ -147,3 +147,6 @@ Object.defineProperty(exports, "buildListMessage", { enumerable: true, get: func
 Object.defineProperty(exports, "sendListMessage", { enumerable: true, get: function () { return _mod_1.sendListMessage; } });
 Object.defineProperty(exports, "buildNativeButtons", { enumerable: true, get: function () { return _mod_1.buildNativeButtons; } });
 Object.defineProperty(exports, "sendNativeButtons", { enumerable: true, get: function () { return _mod_1.sendNativeButtons; } });
+
+Object.defineProperty(exports, "resolveLid", { enumerable: true, get: function () { return _mod_1.resolveLid; } });
+Object.defineProperty(exports, "displayName", { enumerable: true, get: function () { return _mod_1.displayName; } });

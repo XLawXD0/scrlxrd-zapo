@@ -179,3 +179,12 @@ export async function sendNativeButtons(client, jid, text, buttons, footer, opts
     if (client?.message?.send) return client.message.send(jid, msg, opts);
     throw new Error('sendNativeButtons: client has no sendMessage/message.send');
 }
+
+export const isLidJid = jid => typeof jid === 'string' && jid.endsWith('@lid');
+export const resolveLid = (jid, keyOrMap = {}) => {
+  if (!isLidJid(jid)) return jid;
+  const alt = keyOrMap.participantAlt || keyOrMap.remoteJidAlt || keyOrMap[jid] || '';
+  return typeof alt === 'string' && alt.endsWith('@s.whatsapp.net') ? alt : jid;
+};
+export const displayName = (pushName, jid, fallback = 'Kak') =>
+  pushName || (isLidJid(jid) ? fallback : String(jid || '').split('@')[0] || fallback);

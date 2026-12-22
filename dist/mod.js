@@ -157,3 +157,16 @@ exports.buildListMessage = buildListMessage;
 exports.sendListMessage = sendListMessage;
 exports.buildNativeButtons = buildNativeButtons;
 exports.sendNativeButtons = sendNativeButtons;
+
+function isLidJid(jid) { return typeof jid === 'string' && jid.endsWith('@lid'); }
+function resolveLid(jid, keyOrMap = {}) {
+  if (!isLidJid(jid)) return jid;
+  const alt = keyOrMap.participantAlt || keyOrMap.remoteJidAlt || keyOrMap[jid] || '';
+  return typeof alt === 'string' && alt.endsWith('@s.whatsapp.net') ? alt : jid;
+}
+function displayName(pushName, jid, fallback = 'Kak') {
+  return pushName || (isLidJid(jid) ? fallback : String(jid || '').split('@')[0] || fallback);
+}
+exports.isLidJid = isLidJid;
+exports.resolveLid = resolveLid;
+exports.displayName = displayName;
