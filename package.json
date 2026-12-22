@@ -1,5 +1,5 @@
 {
-  "name": "zapo-md-pro",
+  "name": "scrlxrd-zapo",
   "version": "1.14.0-pro.1",
   "description": "WhatsApp multi-device library for Node.js, fork of zapo-js with native buttons, AI message icon, custom pairing codes, channel/album helpers, LID helpers, full-size profile pictures.",
   "license": "MIT",
@@ -97,7 +97,13 @@
       "import": "./dist/esm/proto.js",
       "default": "./dist/proto.js"
     },
-    "./package.json": "./package.json"
+    "./package.json": "./package.json",
+    "./mod": {
+      "types": "./dist/mod.d.ts",
+      "require": "./dist/mod.js",
+      "import": "./dist/esm/mod.js",
+      "default": "./dist/mod.js"
+    }
   },
   "files": [
     "dist",

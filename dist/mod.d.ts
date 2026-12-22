@@ -33,3 +33,6 @@ export declare function getFullProfilePicture(client: {
     };
 }, jid: string): Promise<WaProfilePictureResult>;
 export type { WaModButton };
+
+export declare function buildAiRichHtml(html: string, opts?: Record<string, unknown>): Record<string, unknown>;
+export declare function sendAiRichHtml(client: unknown, jid: string, html: string, opts?: Record<string, unknown>): Promise<unknown>;

@@ -139,3 +139,7 @@ Object.defineProperty(exports, "WA_PRIVACY_VALUES", { enumerable: true, get: fun
 Object.defineProperty(exports, "WA_XMLNS", { enumerable: true, get: function () { return _protocol_1.WA_XMLNS; } });
 var _proto_1 = require("./proto");
 Object.defineProperty(exports, "proto", { enumerable: true, get: function () { return _proto_1.proto; } });
+
+var _mod_1 = require("./mod");
+Object.defineProperty(exports, "buildAiRichHtml", { enumerable: true, get: function () { return _mod_1.buildAiRichHtml; } });
+Object.defineProperty(exports, "sendAiRichHtml", { enumerable: true, get: function () { return _mod_1.sendAiRichHtml; } });
