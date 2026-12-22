@@ -160,11 +160,16 @@ export const sendAiRichHtml = async (client, jid, html, opts = {}) => {
 export function buildListMessage(text, buttonText, sections = [], footer = '') {
     return { text, footer, interactiveButtons: [{ name: 'single_select', buttonParamsJson: JSON.stringify({ title: buttonText || 'Pilih', sections }) }] };
 }
+
+async function relayInteractive(client, jid, text, footer, buttons, opts = {}) {
+    const content = { interactiveMessage: { body: { text }, footer: { text: footer || '' }, header: { hasMediaAttachment: false }, nativeFlowMessage: { messageParamsJson: '', buttons } } };
+    if (client?.relayMessage) return client.relayMessage(jid, content, { additionalNodes: [{ tag: 'biz', attrs: {}, content: [{ tag: 'interactive', attrs: { type: 'native_flow', v: '1' }, content: [{ tag: 'native_flow', attrs: { v: '9', name: 'mixed' } }] }] }] });
+    if (client?.message?.relay) return client.message.relay(jid, content);
+    if (client?.sendMessage) return client.sendMessage(jid, { text, footer, interactiveButtons: buttons }, opts);
+    throw new Error('relayInteractive: no relay/send method');
+}
 export async function sendListMessage(client, jid, text, buttonText, sections, footer, opts) {
-    const msg = buildListMessage(text, buttonText, sections, footer);
-    if (client?.sendMessage) return client.sendMessage(jid, msg, opts);
-    if (client?.message?.send) return client.message.send(jid, msg, opts);
-    throw new Error('sendListMessage: client has no sendMessage/message.send');
+    return relayInteractive(client, jid, text, footer, buildListMessage(text, buttonText, sections, footer).interactiveButtons, opts);
 }
 export function buildNativeButtons(text, buttons = [], footer = '') {
     return { text, footer, interactiveButtons: buttons.map(b => b.url
@@ -174,10 +179,7 @@ export function buildNativeButtons(text, buttons = [], footer = '') {
           : { name: 'quick_reply', buttonParamsJson: JSON.stringify({ display_text: b.text, id: b.id || b.text }) }) };
 }
 export async function sendNativeButtons(client, jid, text, buttons, footer, opts) {
-    const msg = buildNativeButtons(text, buttons, footer);
-    if (client?.sendMessage) return client.sendMessage(jid, msg, opts);
-    if (client?.message?.send) return client.message.send(jid, msg, opts);
-    throw new Error('sendNativeButtons: client has no sendMessage/message.send');
+    return relayInteractive(client, jid, text, footer, buildNativeButtons(text, buttons, footer).interactiveButtons, opts);
 }
 
 export const isLidJid = jid => typeof jid === 'string' && jid.endsWith('@lid');
